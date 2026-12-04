@@ -1,35 +1,31 @@
 # Identity Governance Manager (IGM)
 
-**v1.9.0-beta | Windows Desktop | PowerShell | Microsoft Graph**
+**Versão 1.9.0-beta | Windows | PowerShell | Microsoft Graph**
 
-Independent desktop tool for Microsoft Entra ID administration and identity governance.
+Ferramenta independente para simplificar a administração de identidades e a governança de acessos no Microsoft Entra ID.
 
-## Features
+## Funcionalidades
 
-- Access catalogs, packages, groups and assignment policies.
-- Manage approvers, reviews and expiration settings.
-- User profile: packages, licenses and authentication methods.
-- Password reset and selective MFA method removal.
-- Read-only security dashboard: MFA readiness, directory roles, PIM eligibility, inactive users and blocked accounts.
-- Drill-down reports and XLSX export.
+- Gestão de catálogos, pacotes de acesso, grupos e políticas de atribuição.
+- Administração de aprovadores, revisões e períodos de validade.
+- Consulta de usuários: pacotes, licenças e métodos de autenticação.
+- Redefinição de senha e remoção seletiva de métodos de MFA.
+- Painel de segurança em modo de leitura: capacidade de MFA, funções administrativas, elegibilidade PIM, contas inativas há mais de 30 dias e contas com entrada bloqueada.
+- Detalhamento dos indicadores e exportação para Excel (XLSX).
 
-## Getting started
+## Instalação e uso
 
-1. Download the source and extract it locally.
-2. Use Windows 10/11 and Windows PowerShell 5.1.
-3. Install Microsoft.Graph.Authentication using Instalar-dependencia.ps1 if needed.
-4. Open Abrir.cmd and select the appropriate delegated connection mode.
+1. Baixe e extraia os arquivos da versão.
+2. Utilize Windows 10/11 e Windows PowerShell 5.1.
+3. Instale Microsoft.Graph.Authentication com `Instalar-dependencia.ps1`, se necessário.
+4. Abra `Abrir.cmd` e selecione o modo de conexão delegada apropriado.
 
-Start in read-only mode. Use administrative operations only with approved permissions and in a test tenant. See [the full Portuguese manual](LEIA-ME.txt).
+Comece pelo modo de leitura. Utilize funções administrativas somente com autorização, permissões adequadas e em ambiente de testes. Consulte o [manual completo](LEIA-ME.txt).
 
-## Português
+## Segurança e limitações
 
-Ferramenta desktop independente para simplificar a administração de identidades e governança de acessos no Microsoft Entra ID. Inclui gestão de catálogos, pacotes, políticas e aprovadores; consulta 360° de usuários; licenças, senha e métodos MFA; indicadores clicáveis e exportação XLSX. O dashboard identifica contas inativas há mais de 30 dias e contas com entrada bloqueada.
+Versão beta com validação prática pendente. A capacidade de MFA não comprova sua obrigatoriedade. O índice de higiene de identidade não equivale ao Microsoft Secure Score nem a uma avaliação completa de maturidade. Os relatórios de funções não abrangem todos os privilégios do Azure ou das aplicações. Proteja os registros e cópias de segurança, pois podem conter informações sensíveis.
 
-Para instalar, extraia os arquivos, execute Instalar-dependencia.ps1 se necessário e abra Abrir.cmd. Consulte [LEIA-ME.txt](LEIA-ME.txt) para instruções, permissões e limitações.
+Consulte a [política de segurança](SECURITY.md) e o [histórico de versões](CHANGELOG.md).
 
-## Beta status / Segurança
-
-Not yet validated in a Windows test tenant by the development environment. Pilot validation is pending. MFA readiness is not enforcement; the hygiene index is not Microsoft Secure Score or a complete maturity assessment. Role reports do not cover every Azure or application privilege. Logs and backups may contain sensitive data.
-
-See [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md). Independent project, not affiliated with Microsoft. No open-source license has been granted yet.
+Projeto independente, sem vínculo com a Microsoft. Ainda não foi concedida licença de código aberto.
