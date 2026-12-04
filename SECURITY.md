@@ -1,5 +1,5 @@
-# Security
+# Segurança
 
-This is a beta. Test in a laboratory tenant first. Use delegated least-privilege access, MFA and approved PIM activation. Do not disable corporate script execution controls. Never commit credentials, tenant data, logs, backups or screenshots containing personal information.
+Esta é uma versão beta. Valide primeiro em um ambiente de laboratório. Utilize acesso delegado com privilégio mínimo, MFA e ativação PIM aprovada. Não desabilite os controles corporativos de execução de scripts. Nunca inclua credenciais, dados do tenant, registros, cópias de segurança ou capturas com dados pessoais no repositório.
 
-Report vulnerabilities privately to the repository owner; do not post sensitive details in public issues. Do not test against tenants without authorization.
+Comunique vulnerabilidades de forma privada ao responsável pelo projeto. Não publique informações sensíveis em issues públicas e não teste ambientes sem autorização.
