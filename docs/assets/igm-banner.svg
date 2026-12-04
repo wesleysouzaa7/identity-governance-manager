@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Identity Governance Manager</title>
+  <desc id="desc">Identidade visual do projeto, com um escudo conectado a nós de rede sobre fundo azul-escuro.</desc>
+  <defs>
+    <linearGradient id="background" x2="100%" y2="100%">
+      <stop stop-color="#101b35"/>
+      <stop offset="1" stop-color="#142c4a"/>
+    </linearGradient>
+    <linearGradient id="accent" x2="100%" y2="100%">
+      <stop stop-color="#9cf3dd"/>
+      <stop offset="1" stop-color="#61adff"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#a9c7ee" stroke-opacity=".09"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="318" rx="24" fill="url(#background)" stroke="#345376"/>
+  <rect x="720" y="2" width="478" height="316" rx="23" fill="url(#grid)"/>
+  <path d="M48 56h60" stroke="#9cf3dd" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="Arial, sans-serif">
+    <text x="48" y="129" fill="#f3f7ff" font-size="54" font-weight="700">Identity Governance</text>
+    <text x="48" y="191" fill="#f3f7ff" font-size="54" font-weight="700">Manager</text>
+    <text x="50" y="251" fill="#bcd4f1" font-size="24">Governança de acessos no Microsoft Entra ID</text>
+  </g>
+  <g fill="none" stroke="#6288b6" stroke-width="2">
+    <path d="M829 92h52l35 35m-86 105h51l37-36m172-104h-51l-35 35m86 105h-51l-36-36"/>
+    <circle cx="962" cy="160" r="115" stroke-dasharray="3 8"/>
+  </g>
+  <g fill="#9cf3dd">
+    <circle cx="828" cy="92" r="5"/><circle cx="828" cy="232" r="5"/>
+    <circle cx="1090" cy="92" r="5"/><circle cx="1090" cy="232" r="5"/>
+  </g>
+  <path d="M962 77c20 14 43 23 67 28v53c0 43-26 70-67 90-41-20-67-47-67-90v-53c24-5 47-14 67-28z" fill="#152944" stroke="url(#accent)" stroke-width="4"/>
+  <circle cx="962" cy="142" r="15" fill="none" stroke="#9cf3dd" stroke-width="4"/>
+  <path d="M933 196v-6a29 29 0 0 1 58 0v6" fill="none" stroke="#9cf3dd" stroke-width="4" stroke-linecap="round"/>
+</svg>
