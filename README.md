@@ -13,6 +13,18 @@
 
 **[Baixar a versão beta (.zip)](https://github.com/wesleysouzaa7/identity-governance-manager/releases/download/v1.9.0-beta/Identity-Governance-Manager-v1.9.zip)** · [Manual](LEIA-ME.txt) · [Histórico de versões](CHANGELOG.md) · [Política de segurança](SECURITY.md)
 
+## Interface
+
+Prévias ilustrativas baseadas na interface WinForms, com dados fictícios.
+
+### Governança de acessos
+
+![Tela de governança com um catálogo de demonstração, pacotes de acesso e grupos associados](docs/assets/igm-governanca.svg)
+
+### Dashboard de segurança
+
+![Painel de indicadores com exemplos de contas inativas, entrada bloqueada e cobertura de MFA](docs/assets/igm-dashboard.svg)
+
 ## O que você pode fazer
 
 | Área | Recursos |
