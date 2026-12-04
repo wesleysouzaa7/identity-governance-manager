@@ -1,0 +1,10 @@
+*.log
+*.xlsx
+*.zip
+*.json
+*.csv
+.env
+.env.*
+logs/
+backups/
+exports/
