@@ -1,0 +1,48 @@
+IDENTITY GOVERNANCE MANAGER — MVP 1.9
+
+Windows 10/11, Windows PowerShell 5.1, Microsoft.Graph.Authentication.
+1. Extraia o ZIP em uma pasta local.
+2. No PowerShell, execute .\Instalar-dependencia.ps1 se o módulo não estiver instalado.
+3. Abra Abrir.cmd. Caso a política corporativa bloqueie scripts, solicite assinatura/aprovação; não desabilite a política.
+4. Conecte em leitura inicialmente, selecione catálogo e pacote. Use o modo administrativo apenas quando necessário, com MFA/PIM e consentimento aprovado.
+
+O programa usa Graph v1.0 e autenticação delegada. Não grava senhas ou tokens por conta própria. Os logs de operações e backups JSON ficam em %LOCALAPPDATA%\IdentityGovernanceManager; podem conter informações corporativas, proteja a pasta.
+Ações disponíveis: consultar catálogos/pacotes/grupos/políticas/atribuições; criar catálogo e pacote oculto; editar nome; publicar/ocultar; cadastrar grupo no catálogo; vincular Member; clonar recursos selecionados; criar regra automática; copiar política manual de aprovação e revisão por ID; desvincular recurso apenas de pacote sem atribuições; exportar JSON.
+Clonar recursos não clona políticas, reviews, extensões nem usuários. Não há remoção automática pelo aplicativo além da política automática criada expressamente. Antes de produção, validar em catálogo de teste. A execução de múltiplas chamadas pode ser parcial; consulte log e atualize a interface antes de repetir. Ocultar um pacote não revoga acesso. O programa não é um substituto de revisão de permissões efetivas.
+Esta versão é código-fonte PowerShell/WinForms, não um EXE assinado. Não foi testada em Windows nem em tenant real neste ambiente.
+
+VERSÃO 1.1 — Administração de usuários
+Conecte em "Conectar administração de identidades" (consentimento UserAuthenticationMethod.ReadWrite.All e função administrativa apropriada). Abra "Usuários | Senha e MFA". Busque por UPN exato, valide identidade do solicitante e chamado. Redefinição usa API de reset de senha e campo mascarado; o Graph aceita a solicitação de forma assíncrona, valide o resultado no Entra. Não registre a senha no chamado ou log. Para usuários sincronizados, confirme password writeback.
+MFA: permite remover individualmente Authenticator, telefone e software OATH. Não é equivalente ao botão Require re-register MFA do Entra (hardware OATH e outras modalidades não são alterados). Métodos padrão podem ser recusados pelo Graph. Não remova o último método sem um procedimento de recuperação aprovado. Não altera Conditional Access nem desativa a exigência de MFA. Não permite reset da própria conta ou convidados. Teste com uma conta de laboratório.
+
+VERSÃO 1.2 — Interface reorganizada
+A tela inicial explica a conexão em três modos. Use o menu lateral para navegar entre catálogos e grupos, pacotes e recursos, políticas, atribuições, usuários e auditoria. Selecione o catálogo e o pacote nas listas; os comandos ficam agrupados por aba. Para alterar senha/MFA, escolha o modo Administração de identidades na conexão.
+
+VERSÃO 1.3 — Identidade independente de organização. Compatível com tenants Microsoft Entra mediante consentimento e permissões adequadas. A nova pasta local de logs não inclui registros anteriores; preserve os arquivos antigos conforme sua política de retenção.
+
+VERSÃO 1.3.1 — Correção de conflito com a variável automática HOME do PowerShell.
+
+VERSÃO 1.3.2 — Correção de conflito do alias cat (Get-Content) com a função de seleção de catálogo.
+
+VERSÃO 1.4 — Navegação por modo de conexão
+Somente leitura: consulta de catálogos, pacotes, regras e atribuições, exportação.
+Governança: ações de criação e edição, habilitadas com seleção de catálogo/pacote.
+Administração de identidades: módulo de usuários, senha e métodos MFA com permissões específicas, sem solicitar EntitlementManagement.ReadWrite.All.
+Ao trocar o modo, a sessão anterior é desconectada. Os menus e comandos não pertinentes ficam ocultos.
+
+VERSÃO 1.5 — Visualizações em linguagem natural
+Detalhes de política exibem aprovadores, substitutos, escalonamento, prazos, revisores e automações sem JSON. Nome de usuário/grupo é consultado via Graph; se não disponível, a interface avisa. Critérios simples de atribuição aparecem traduzidos; regras complexas não são reproduzidas integralmente.
+Confirmações administrativas mostram resumos amigáveis, sem payloads. Criar política automática usa departamento e prefixo de cargo; casos complexos devem ser configurados no Entra. Cópia de aprovação permite selecionar o pacote e a política no catálogo atual. Exportação JSON continua disponível apenas como recurso técnico opcional.
+
+VERSÃO 1.6 — Editor de políticas existentes
+No modo Governança, selecione catálogo, pacote e política; clique Editar política. É possível adicionar, substituir e remover aprovadores principais, substitutos, responsáveis por escalonamento e revisores; alterar validade, prazos de aprovação/escalonamento/revisão e periodicidade mensal/trimestral/semestral/anual de agendas mensais existentes. O usuário escolhe pessoas/grupos por nome, sem GUID. Cada alteração é revisada antes/depois, com backup e verificação de alteração concorrente. A ferramenta preserva configurações existentes e automações, sem modificar diretamente atribuições. Não habilita novos fluxos de aprovação/escalonamento ou reviews desativados; esses casos devem ser configurados no Entra. Teste em catálogo de laboratório.
+
+VERSÃO 1.7 — Ficha completa do usuário
+Conecte em Consulta completa de usuário (somente leitura) ou Administração completa de usuário. Pesquise UPN exato para consultar pacotes e estado de entrega, licenças (origem direta/grupo quando disponível), métodos de autenticação registrados e contagem de métodos potenciais de MFA; não é indicador de exigência de MFA. Dados indisponíveis são identificados separadamente.
+Administração completa permite atribuição administrativa apenas em política direta, revogar atribuições manuais entregues, adicionar licenças disponíveis e remover licenças exclusivamente diretas, e abrir Senha e MFA. Não contorna aprovação, não revoga atribuições automáticas e não altera licença por grupo. Atribuições são assíncronas. Requer chamado, confirmação e permissões delegadas adequadas (EntitlementManagement, LicenseAssignment e UserAuthenticationMethod). Valide em laboratório antes de produção.
+
+VERSÃO 1.8 — Dashboard de segurança
+Novo modo somente leitura: Reports.Read.All, User.Read.All, RoleManagement.Read.Directory, GroupMember.Read.All. Indicadores de MFA apto, MFA registrado, ausência de relatório, funções Entra ativas, elegibilidade PIM e funções ativas sem MFA apto. Clique no indicador para abrir dados e exportar XLSX sem Excel instalado. Base de MFA: usuários Member ativos (incluindo contas técnicas Member); ausência de relatório não é falta de MFA. Índice próprio de higiene: média das proporções de MFA apto, MFA registrado, passwordless e SSPR apto; não é avaliação completa de maturidade nem Secure Score. Funções Entra são um recorte de acesso administrativo, não incluem Azure RBAC, aplicações ou todos os privilégios. Principais não resolvidos e fontes parciais são indicados. Não altere permissões para obter indicadores sem autorização.
+
+VERSÃO 1.9 — Contas inativas e entrada bloqueada
+Dashboard de segurança: novo escopo delegado AuditLog.Read.All para leitura de signInActivity, sujeito a licenciamento e função administrativa. Indicador de inatividade usa lastSuccessfulSignInDateTime (login bem-sucedido interativo ou não interativo), com limite estrito superior a 30 dias e apenas contas liberadas. Contas sem data disponível formam lista separada. Entrada bloqueada corresponde a accountEnabled=false; não indica bloqueio por Conditional Access ou falhas de senha. Inclui membros e convidados. Clique nos indicadores para detalhar e exportar XLSX. Se a fonte de atividade não puder ser consultada, o painel indica dados indisponíveis e mantém os demais indicadores.
